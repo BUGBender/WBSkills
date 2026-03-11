@@ -1,0 +1,36 @@
+{
+  "skill_name": "new-skill-name",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "[测试用例1的提示语]",
+      "expected_output": "[期望的输出描述]",
+      "files": [],
+      "assertions": [
+        {
+          "name": "output-contains-expected-content",
+          "description": "输出应包含预期的内容",
+          "check": "output_contains('[关键词]')"
+        },
+        {
+          "name": "output-has-correct-format",
+          "description": "输出应有正确的格式",
+          "check": "output_contains('[格式标识]')"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "[测试用例2的提示语]",
+      "expected_output": "[期望的输出描述]",
+      "files": [],
+      "assertions": [
+        {
+          "name": "handles-edge-case",
+          "description": "正确处理边缘情况",
+          "check": "output_not_contains('[错误内容]')"
+        }
+      ]
+    }
+  ]
+}
