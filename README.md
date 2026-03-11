@@ -37,7 +37,7 @@ WBSkills/
 ### 安装技能
 1. 克隆本项目：
    ```bash
-   git clone https://github.com/yourusername/WBSkills.git
+   git clone https://github.com/BUGBender/WBSkills.git
    cd WBSkills
    ```
 
@@ -98,6 +98,6 @@ MIT License - 详见 LICENSE 文件
 
 ## 联系方式
 
-- 项目维护者：[Your Name]
-- 问题反馈：[GitHub Issues](https://github.com/yourusername/WBSkills/issues)
-- 技能建议：[Discussions](https://github.com/yourusername/WBSkills/discussions)
+- 项目维护者：BUGBender
+- 问题反馈：[GitHub Issues](https://github.com/BUGBender/WBSkills/issues)
+- 技能建议：[Discussions](https://github.com/BUGBender/WBSkills/discussions)
