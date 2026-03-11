@@ -1,0 +1,94 @@
+{
+  "skill_name": "list-installed-skills",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我的系统安装的skill有哪些？请列出来给我看看",
+      "expected_output": "一个Markdown表格，列出所有已安装技能，包括技能名称、描述、来源、版本、安装时间和使用示例",
+      "files": [],
+      "assertions": [
+        {
+          "name": "output-contains-markdown-table",
+          "description": "输出应包含Markdown格式的表格",
+          "check": "output_contains('|') && output_contains('---')"
+        },
+        {
+          "name": "table-has-correct-columns",
+          "description": "表格应包含技能名称、描述、来源、版本、安装时间、使用示例这6列",
+          "check": "output_contains('技能名称') && output_contains('描述') && output_contains('来源') && output_contains('版本') && output_contains('安装时间') && output_contains('使用示例')"
+        },
+        {
+          "name": "includes-list-installed-skills",
+          "description": "表格应包含list-installed-skills技能（即技能本身）",
+          "check": "output_contains('list-installed-skills')"
+        },
+        {
+          "name": "has-total-count",
+          "description": "输出应包含技能总数统计",
+          "check": "output_contains('总计') || output_contains('个已安装技能')"
+        },
+        {
+          "name": "provides-usage-tips",
+          "description": "输出应包含使用提示或建议",
+          "check": "output_contains('提示') || output_contains('建议') || output_contains('注意事项')"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Claude有哪些技能可以用？我想知道我现在安装了哪些功能",
+      "expected_output": "格式良好的技能列表表格，展示已安装技能及其详细信息",
+      "files": [],
+      "assertions": [
+        {
+          "name": "output-contains-markdown-table",
+          "description": "输出应包含Markdown格式的表格",
+          "check": "output_contains('|') && output_contains('---')"
+        },
+        {
+          "name": "table-has-correct-columns",
+          "description": "表格应包含技能名称、描述、来源、版本、安装时间、使用示例这6列",
+          "check": "output_contains('技能名称') && output_contains('描述') && output_contains('来源') && output_contains('版本') && output_contains('安装时间') && output_contains('使用示例')"
+        },
+        {
+          "name": "includes-at-least-one-skill",
+          "description": "表格应至少包含一个技能",
+          "check": "output_matches_table_rows(1)"
+        },
+        {
+          "name": "mentions-claude-skills",
+          "description": "输出应提及Claude技能相关的内容",
+          "check": "output_contains('Claude') || output_contains('技能')"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "查看已安装skill，用表格形式展示",
+      "expected_output": "包含技能信息的Markdown表格，按技能名称排序",
+      "files": [],
+      "assertions": [
+        {
+          "name": "output-contains-markdown-table",
+          "description": "输出应包含Markdown格式的表格",
+          "check": "output_contains('|') && output_contains('---')"
+        },
+        {
+          "name": "explicitly-requests-table-format",
+          "description": "输出应明确使用表格形式（用户明确要求表格）",
+          "check": "output_contains('表格') || output_contains('表')"
+        },
+        {
+          "name": "table-has-header-row",
+          "description": "表格应有表头行",
+          "check": "output_contains('---') && output_line_count_with_pipe() >= 2"
+        },
+        {
+          "name": "skills-ordered-by-name",
+          "description": "技能应按名称排序（升序或降序）",
+          "check": "table_is_sorted_by_column(0)"
+        }
+      ]
+    }
+  ]
+}
