@@ -15,14 +15,22 @@
 WBSkills/
 ├── README.md              # 项目说明文档
 ├── .gitignore             # Git忽略文件
+├── LICENSE                # MIT许可证
 ├── skills/                # 技能存放目录
 │   ├── list-installed-skills/  # 示例技能：列出已安装技能
 │   │   ├── SKILL.md       # 技能定义文件
 │   │   └── evals/         # 技能评估和测试
 │   └── ...                # 更多技能
 ├── docs/                  # 文档和指南
+│   ├── SETUP_GITHUB.md    # GitHub仓库设置指南
+│   └── NEW_SKILL_GUIDE.md # 新技能开发指南
 ├── templates/             # 技能模板
-└── scripts/               # 实用脚本
+│   └── skill-template/    # 技能模板目录
+│       ├── SKILL.md       # 技能模板文件
+│       └── evals/         # 测试模板目录
+├── dist/                  # 打包输出目录
+│   └── list-installed-skills.skill  # 打包的技能文件
+└── scripts/               # 实用脚本（预留）
 ```
 
 ## 已包含技能
@@ -57,6 +65,26 @@ WBSkills/
 3. 编写 `SKILL.md` 文件定义技能
 4. 添加测试用例到 `evals/` 目录
 5. 提交到GitHub仓库
+
+## 文档
+
+项目包含详细文档，帮助您快速上手：
+
+### 1. GitHub仓库设置
+- **SETUP_GITHUB.md** - 详细指导如何将项目推送到GitHub仓库
+- 包含三种方法：GitHub CLI、手动创建、GitHub API
+
+### 2. 新技能开发指南
+- **NEW_SKILL_GUIDE.md** - 完整的新技能开发流程
+- 包含最佳实践、测试策略、评估标准
+
+### 3. 技能模板
+- **templates/skill-template/** - 可直接使用的技能模板
+- 包含SKILL.md模板和测试用例模板
+
+### 4. 示例技能
+- **skills/list-installed-skills/** - 完整的工作示例
+- 包含测试用例和评估结果
 
 ## 技能开发指南
 
